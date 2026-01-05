@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>آقای بز کیست؟</title>
+  <style>
+    body {
+      margin:0; font-family:Tahoma,sans-serif;
+      background:#0f1220; color:#fff;
+    }
+    header {
+      padding:40px 20px; text-align:center;
+    }
+    header h1 {
+      font-size:28px; margin:0;
+    }
+    nav {
+      margin-top:20px; display:flex; justify-content:center; gap:10px;
+    }
+    nav a {
+      color:#fff; text-decoration:none; font-size:14px;
+      padding:6px 10px; border-radius:6px; background:rgba(255,255,255,0.1);
+    }
+    section {padding:40px 20px; text-align:center;}
+    .gallery img {
+      width:200px; margin:10px; border-radius:10px;
+    }
+    #gameCanvas {
+      width:100%; max-width:400px; height:250px;
+      background:#222; border:2px solid #fff; border-radius:10px;
+      display:block; margin:20px auto;
+    }
+    footer {
+      padding:15px; font-size:12px; background:#111; text-align:center;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>آقای بز کیست؟</h1>
+    <nav>
+      <a href="#gallery">گالری</a>
+      <a href="#game">بازی</a>
+      <a href="#contact">تماس</a>
+    </nav>
+  </header>
+
+  <section id="about">
+    <p>شخصی به نام امیرعلی رضائی ملقب به امیرعلی دز/لز</p>
+  </section>
+
+  <section id="gallery" class="gallery">
+    <h2>گالری تصاویر</h2>
+    <img src="https://uploadkon.ir/uploads/cbb905_26IMG-20260105-212605-320.jpg" alt="عکس 1">
+    <img src="https://uploadkon.ir/uploads/9b3f05_26IMG-20260105-212609-868.jpg" alt="عکس 2">
+    <img src="https://uploadkon.ir/uploads/ecab05_26IMG-20260105-212617-059.jpg" alt="عکس 3">
+    <img src="https://uploadkon.ir/uploads/de8105_26IMG-20260105-212612-911.jpg" alt="عکس 4">
+  </section>
+
+  <section id="game">
+    <h2>🎮 بازی کوچک</h2>
+    <canvas id="gameCanvas"></canvas>
+  </section>
+
+  <section id="contact">
+    <h2>تماس</h2>
+    <p>📞 شماره تماس: <strong>09144668095</strong></p>
+  </section>
+
+  <footer>© 2026 همه حقوق محفوظ است</footer>
+
+  <script>
+    // بازی با تصویر جدید به جای توپ
+    const canvas = document.getElementById("gameCanvas");
+    canvas.width = 400; 
+    canvas.height = 250;
+    const ctx = canvas.getContext("2d");
+
+    const img = new Image();
+    img.src = "https://uploadkon.ir/uploads/0f2105_26IMG-20251225-122747-017.png";
+
+    let x = 200, y = 125, dx = 2, dy = 2, w = 60, h = 60; // اندازه تصویر
+
+    function draw() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(img, x, y, w, h);
+
+      // برخورد با دیوارها
+      if (x + dx > canvas.width - w || x + dx < 0) dx = -dx;
+      if (y + dy > canvas.height - h || y + dy < 0) dy = -dy;
+
+      x += dx; 
+      y += dy;
+    }
+
+    setInterval(draw, 20);
+  </script>
+</body>
+</html>
